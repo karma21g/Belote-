@@ -1,4 +1,10 @@
-import cfg from "./firebase-config.js";
+const cfg = {
+  apiKey: "AIzaSyD6Rv2-uW37ehDAf7gBOEwC9OM1zo3zkyY",
+  authDomain: "belote-6d6f1.firebaseapp.com",
+  databaseURL: "https://belote-6d6f1-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "belote-6d6f1",
+  appId: "1:733383984343:web:8d9be60e54640c720a9c92"
+};
 const V="https://www.gstatic.com/firebasejs/10.12.2/firebase-";
 const NOMS=["Nord","Est","Sud","Ouest"];
 const clean=t=>String(t||"").replace(/[<>&"'`\\]/g,"").trim().slice(0,20);
