@@ -1,0 +1,27 @@
+{
+  "rules": {
+    "presence": {
+      ".read": "auth != null",
+      "$uid": { ".write": "auth.uid === $uid" }
+    },
+    "invites": {
+      "$uid": { ".read": "auth.uid === $uid", ".write": "auth != null" }
+    },
+    "rooms": {
+      ".read": "auth != null",
+      "$id": {
+        ".write": "auth != null && (!data.exists() || data.child('host').val() === auth.uid)",
+        "seats": {
+          "$s": {
+            ".write": "auth != null && ((!data.exists() && newData.child('uid').val() === auth.uid && root.child('rooms').child($id).child('host').exists()) || data.child('uid').val() === auth.uid)"
+          }
+        },
+        "actions": {
+          "$a": {
+            ".write": "auth != null && !data.exists() && newData.child('uid').val() === auth.uid"
+          }
+        }
+      }
+    }
+  }
+}
